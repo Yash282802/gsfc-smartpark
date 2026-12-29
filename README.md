@@ -30,6 +30,9 @@ Password for all: `demo123`
 - Security: `security@gsfcuniversity.ac.in`
 - Admin: `admin@gsfcuniversity.ac.in`
 
+## Live on Render
+https://gsfc-smartpark.onrender.com
+
 ## Deploy on Render (single Next.js service = frontend + API backend)
 This project is one Next.js app (UI + API routes). Deploy as **one Render Web Service**.
 

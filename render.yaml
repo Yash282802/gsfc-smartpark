@@ -2,9 +2,11 @@
   - type: web
     name: gsfc-smartpark
     runtime: node
+    branch: master
     rootDir: smart-park
     buildCommand: npm install && npm run build
     startCommand: npm start
+    healthCheckPath: /
     plan: free
     envVars:
       - key: NODE_VERSION
