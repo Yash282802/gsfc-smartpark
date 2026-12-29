@@ -37,7 +37,7 @@ export function SecurityScanner() {
   }
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0,0.9fr) minmax(0,1.1fr)", gap: 20 }}>
+    <div className="grid-split">
       <div className="card" style={{ padding: 20 }}>
         <div style={{ fontWeight: 700, marginBottom: 6 }}>Verify QR pass</div>
         <div style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 14 }}>Paste scanned QR token or booking reference. Camera scanning can be added with a device-capable scanner; manual verification is fully supported.</div>

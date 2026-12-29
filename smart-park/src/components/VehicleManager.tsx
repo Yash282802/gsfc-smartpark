@@ -23,10 +23,11 @@ export function VehicleManager({ initialVehicles }: { initialVehicles: Vehicle[]
   }
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(320px,0.8fr)", gap: 20 }}>
-      <div className="card" style={{ padding: 20 }}>
+    <div className="grid-split-wide">
+      <div className="card" style={{ padding: 16 }}>
         <div style={{ fontWeight: 700, marginBottom: 14 }}>Registered vehicles</div>
         {vehicles.length === 0 ? <div className="muted">No vehicles registered yet.</div> : (
+          <div className="table-wrap">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead><tr style={{ textAlign: "left", color: "var(--text-muted)", fontSize: 12 }}>
               {["Registration","Type","Model","Color","Status"].map(h=><th key={h} style={{ padding: "10px 8px", borderBottom: "1px solid var(--border)" }}>{h}</th>)}
@@ -43,6 +44,7 @@ export function VehicleManager({ initialVehicles }: { initialVehicles: Vehicle[]
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
       <div className="card" style={{ padding: 20 }}>

@@ -20,17 +20,17 @@ export default async function PassPage({ params }: { params: Promise<{ id: strin
 
   return (
     <AppShell title="QR Parking Pass" subtitle="Present this pass at the campus gate for security verification.">
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,420px) minmax(0,1fr)", gap: 20, alignItems: "start" }}>
-        <div className="card" style={{ padding: 24, textAlign: "center" }}>
+      <div className="pass-layout">
+        <div className="card" style={{ padding: 20, textAlign: "center" }}>
           <div className={`badge ${valid ? "badge-success" : "badge-danger"}`} style={{ marginBottom: 14 }}>{valid ? "Valid pass" : b.status}</div>
           <div style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 16, padding: 16, display: "inline-block", marginBottom: 16 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qrUrl} alt="Parking QR pass" width={220} height={220} style={{ display: "block" }} />
+            <img src={qrUrl} alt="Parking QR pass" width={220} height={220} style={{ display: "block", height: "auto" }} />
           </div>
           <div className="mono" style={{ fontSize: 13, color: "var(--text-muted)", wordBreak: "break-all" }}>{b.ref}</div>
           <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 8 }}>QR contains a secure token validated by backend.</div>
         </div>
-        <div className="card" style={{ padding: 24 }}>
+        <div className="card" style={{ padding: 20 }}>
           <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 16 }}>Booking details</div>
           <div style={{ display: "grid", gap: 10, fontSize: 14 }}>
             {[
@@ -50,7 +50,7 @@ export default async function PassPage({ params }: { params: Promise<{ id: strin
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
+          <div style={{ display: "flex", gap: 10, marginTop: 18, flexWrap: "wrap" }}>
             <Link href="/dashboard/bookings" className="btn btn-secondary">Back to bookings</Link>
             <Link href="/dashboard/map" className="btn btn-secondary">Campus map</Link>
           </div>

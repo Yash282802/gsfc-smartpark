@@ -73,7 +73,7 @@ export function BookingFlow({ mode }: { mode: "reserved" | "quick" }) {
             </div>
           ))}
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <button className="btn btn-primary" onClick={() => router.push(`/dashboard/pass/${result.id}`)}>View QR pass</button>
           <button className="btn btn-secondary" onClick={() => router.push("/dashboard/bookings")}>My bookings</button>
         </div>
@@ -82,11 +82,11 @@ export function BookingFlow({ mode }: { mode: "reserved" | "quick" }) {
   }
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(320px,0.8fr)", gap: 20, alignItems: "start" }}>
+    <div className="flow-layout">
       <div style={{ display: "grid", gap: 20 }}>
-        <div className="card" style={{ padding: 20 }}>
+        <div className="card" style={{ padding: 16 }}>
           <div style={{ fontWeight: 700, marginBottom: 14 }}>1. Booking details</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", gap: 12 }}>
+          <div className="form-grid-2">
             <label style={{ display: "grid", gap: 6, fontSize: 13, fontWeight: 600 }}>
               Location
               <select value={locationId} onChange={(e)=>{ setLocationId(e.target.value); setLoadingSlots(true); setSelectedSlotId(""); }} style={inputStyle}>
@@ -119,8 +119,8 @@ export function BookingFlow({ mode }: { mode: "reserved" | "quick" }) {
           {vehicles.length === 0 && <div style={{ marginTop: 12, fontSize: 13, color: "var(--warning)", background: "var(--warning-bg)", padding: 10, borderRadius: 8 }}>No vehicle found. <a href="/dashboard/vehicles" style={{ fontWeight: 700, textDecoration: "underline" }}>Add a vehicle</a> first.</div>}
         </div>
 
-        <div className="card" style={{ padding: 20 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14, gap: 8, flexWrap: "wrap" }}>
             <div>
               <div style={{ fontWeight: 700 }}>2. {mode === "reserved" ? "Select a slot" : "Quick Parking availability"}</div>
               <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{mode === "reserved" ? "Choose an available slot from the map grid." : "A slot will be allocated automatically on confirmation."}</div>
@@ -167,7 +167,7 @@ export function BookingFlow({ mode }: { mode: "reserved" | "quick" }) {
         </div>
       </div>
 
-      <div className="card" style={{ padding: 20, position: "sticky", top: 20 }}>
+      <div className="card summary-card" style={{ padding: 20, position: "sticky", top: 20 }}>
         <div style={{ fontWeight: 700, marginBottom: 14 }}>3. Confirm booking</div>
         <div style={{ display: "grid", gap: 10, fontSize: 14 }}>
           <Row label="Mode" value={mode === "reserved" ? "Reserved Parking" : "Quick Parking"} />
@@ -187,7 +187,7 @@ export function BookingFlow({ mode }: { mode: "reserved" | "quick" }) {
   );
 }
 
-const inputStyle: React.CSSProperties = { padding: "10px 12px", borderRadius: 8, border: "1px solid var(--border-strong)", background: "var(--surface)", fontSize: 14 };
+const inputStyle: React.CSSProperties = { padding: "10px 12px", borderRadius: 8, border: "1px solid var(--border-strong)", background: "var(--surface)", fontSize: 16, width: "100%" };
 function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return <div style={{ display: "flex", justifyContent: "space-between", gap: 12, paddingBottom: 10, borderBottom: "1px solid var(--border)" }}><span className="muted">{label}</span><span style={{ fontWeight: 600 }} className={mono?"mono":""}>{value}</span></div>;
 }

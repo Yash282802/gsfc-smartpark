@@ -35,9 +35,10 @@ export default async function AdminPage() {
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
-        <div className="card" style={{ padding: 20 }}>
+      <div className="grid-split" style={{ marginBottom: 24 }}>
+        <div className="card" style={{ padding: 16 }}>
           <div style={{ fontWeight: 700, marginBottom: 14 }}>Location overview</div>
+          <div className="table-wrap">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead><tr style={{ textAlign: "left", color: "var(--text-muted)", fontSize: 12 }}>
               {["Location","Total","Reserved","Quick","Blocked"].map(h=><th key={h} style={{ padding: "10px 8px", borderBottom: "1px solid var(--border)" }}>{h}</th>)}
@@ -55,10 +56,12 @@ export default async function AdminPage() {
               })}
             </tbody>
           </table>
+          </div>
         </div>
-        <div className="card" style={{ padding: 20 }}>
+        <div className="card" style={{ padding: 16 }}>
           <div style={{ fontWeight: 700, marginBottom: 14 }}>Recent bookings</div>
           {recentBookings.length === 0 ? <div className="muted">No bookings yet.</div> : (
+            <div className="table-wrap">
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead><tr style={{ textAlign: "left", color: "var(--text-muted)", fontSize: 12 }}>
                 {["Ref","User","Slot","Status"].map(h=><th key={h} style={{ padding: "8px", borderBottom: "1px solid var(--border)" }}>{h}</th>)}
@@ -72,6 +75,7 @@ export default async function AdminPage() {
                 </tr>
               ))}</tbody>
             </table>
+            </div>
           )}
         </div>
       </div>

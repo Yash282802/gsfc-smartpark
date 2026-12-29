@@ -38,9 +38,10 @@ export default async function SecurityPage() {
         <SecurityScanner />
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 20 }}>
-        <div className="card" style={{ padding: 20 }}>
+      <div className="grid-split">
+        <div className="card" style={{ padding: 16 }}>
           <div style={{ fontWeight: 700, marginBottom: 14 }}>Location occupancy</div>
+          <div className="table-wrap">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead><tr style={{ textAlign: "left", color: "var(--text-muted)", fontSize: 12 }}>
               {["Location","Reserved avail.","Quick avail.","Status"].map(h=><th key={h} style={{ padding: "10px 8px", borderBottom: "1px solid var(--border)" }}>{h}</th>)}
@@ -59,6 +60,7 @@ export default async function SecurityPage() {
               })}
             </tbody>
           </table>
+          </div>
         </div>
         <div className="card" style={{ padding: 20 }}>
           <div style={{ fontWeight: 700, marginBottom: 14 }}>Recent entry/exit logs</div>

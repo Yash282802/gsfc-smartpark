@@ -25,8 +25,8 @@ export function CampusMapClient() {
   const selectedSlot = slots.find((s)=>s.id===selectedSlotId);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.25fr) minmax(340px,0.75fr)", gap: 20 }}>
-      <div className="card" style={{ padding: 20 }}>
+    <div className="grid-split-wide">
+      <div className="card" style={{ padding: 16 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
           <div>
             <div style={{ fontWeight: 700, fontSize: 16 }}>Campus parking map</div>
@@ -34,7 +34,7 @@ export function CampusMapClient() {
           </div>
           <span className="badge badge-neutral">5 locations</span>
         </div>
-        <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", background: "linear-gradient(180deg,#F8FAFC 0%,#EEF2F7 100%)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
+        <div className="map-stage">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
             <rect x="0" y="0" width="100" height="100" fill="transparent" />
             <path d="M10 50 H90 M50 10 V90 M20 20 H40 V40 H20 Z M60 20 H82 V38 H60 Z M18 58 H38 V82 H18 Z M58 58 H84 V84 H58 Z" stroke="#D7DEE8" strokeWidth="0.8" fill="none" />
@@ -46,8 +46,8 @@ export function CampusMapClient() {
             const totalAvail = l.reserved.available + l.quick.available;
             const color = totalAvail === 0 ? "var(--danger)" : totalAvail < 10 ? "var(--warning)" : "var(--success)";
             return (
-              <button key={l.id} onClick={() => { setSelectedId(l.id); setSelectedSlotId(""); }}
-                style={{ position: "absolute", left: `${l.map.x}%`, top: `${l.map.y}%`, transform: "translate(-50%,-50%)", background: active ? "var(--primary)" : "var(--surface)", color: active ? "#fff" : "var(--text)", border: `2px solid ${active ? "var(--primary)" : color}`, borderRadius: 12, padding: "8px 10px", minWidth: 120, boxShadow: "var(--shadow-lg)", textAlign: "left", cursor: "pointer" }}>
+              <button key={l.id} onClick={() => { setSelectedId(l.id); setSelectedSlotId(""); }} className="map-marker"
+                style={{ left: `${l.map.x}%`, top: `${l.map.y}%`, background: active ? "var(--primary)" : "var(--surface)", color: active ? "#fff" : "var(--text)", border: `2px solid ${active ? "var(--primary)" : color}` }}>
                 <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 2 }}>{l.name.replace(" Parking","")}</div>
                 <div style={{ fontSize: 10, opacity: 0.9 }} className="mono">R {l.reserved.available} / Q {l.quick.available}</div>
               </button>

@@ -19,7 +19,7 @@ export default async function BookingsPage() {
     <AppShell title="My Bookings" subtitle="View and manage your Reserved and Quick Parking bookings.">
       <div className="card" style={{ padding: 20 }}>
         {bookings.length === 0 ? <div className="muted">No bookings yet.</div> : (
-          <div style={{ overflowX: "auto" }}>
+          <div className="table-wrap">
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
               <thead>
                 <tr style={{ textAlign: "left", color: "var(--text-muted)", fontSize: 12 }}>

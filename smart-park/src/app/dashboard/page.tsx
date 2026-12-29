@@ -28,17 +28,17 @@ export default async function DashboardPage() {
           ["Quick Parking available", String(totalQuick), "Immediate allocation"],
           ["Active session", active ? active.ref : "None", active ? `${active.status}` : "No active booking"],
         ].map(([label, value, note]) => (
-          <div key={label} className="card" style={{ padding: 20 }}>
+          <div key={label} className="card" style={{ padding: 16 }}>
             <div style={{ fontSize: 13, color: "var(--text-muted)", fontWeight: 600, marginBottom: 8 }}>{label}</div>
-            <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.5px", marginBottom: 6 }} className={label.includes("session") ? "" : "mono"}>{value}</div>
+            <div style={{ fontWeight: 800, letterSpacing: "-0.5px", marginBottom: 6, wordBreak: "break-word", fontSize: "clamp(22px, 5vw, 30px)" }} className={label.includes("session") ? "" : "mono"}>{value}</div>
             <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{note}</div>
           </div>
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: 20, marginBottom: 24 }}>
-        <div className="card" style={{ padding: 20 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+      <div className="grid-split" style={{ marginBottom: 24 }}>
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, gap: 8, flexWrap: "wrap" }}>
             <div>
               <div style={{ fontWeight: 700, fontSize: 16 }}>Availability by location</div>
               <div style={{ fontSize: 13, color: "var(--text-muted)" }}>Reserved and Quick Parking pools</div>
@@ -50,7 +50,7 @@ export default async function DashboardPage() {
               const totalAvail = l.reserved.available + l.quick.available;
               const status = totalAvail === 0 ? ["Full", "badge-danger"] : totalAvail < 10 ? ["Limited", "badge-warning"] : ["Available", "badge-success"];
               return (
-                <div key={l.id} style={{ display: "grid", gridTemplateColumns: "1.5fr 0.7fr 0.7fr 0.7fr 0.8fr", gap: 12, padding: "13px 0", borderTop: "1px solid var(--border)", alignItems: "center", fontSize: 14 }}>
+                <div key={l.id} className="loc-row">
                   <div style={{ fontWeight: 600 }}>{l.name}</div>
                   <div className="mono muted">R: {l.reserved.available}/{l.reserved.total}</div>
                   <div className="mono muted">Q: {l.quick.available}/{l.quick.total}</div>
@@ -87,7 +87,7 @@ export default async function DashboardPage() {
           <Link href="/dashboard/bookings" style={{ fontSize: 14, color: "var(--primary)", fontWeight: 600 }}>View all</Link>
         </div>
         {recent.length === 0 ? <div className="muted" style={{ fontSize: 14 }}>No bookings yet. Reserve a slot or use Quick Parking.</div> : (
-          <div style={{ overflowX: "auto" }}>
+          <div className="table-wrap">
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
               <thead>
                 <tr style={{ textAlign: "left", color: "var(--text-muted)", fontSize: 12 }}>
