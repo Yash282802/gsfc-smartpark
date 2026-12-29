@@ -1,0 +1,11 @@
+﻿services:
+  - type: web
+    name: gsfc-smartpark
+    runtime: node
+    rootDir: smart-park
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NODE_VERSION
+        value: 20
